@@ -3,24 +3,36 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.teamcode.mechs.blocker;
 import org.firstinspires.ftc.teamcode.mechs.drive;
 import org.firstinspires.ftc.teamcode.mechs.intake;
+import org.firstinspires.ftc.teamcode.mechs.ramp;
+import org.firstinspires.ftc.teamcode.mechs.shooter;
 
 @TeleOp
-public class SampleTeleop extends OpMode {
+public class soloTeleop extends OpMode {
 
     drive mecanum = new drive();
     double forward, strafe, rotate;
 
     intake intake = new intake();
 
-    double intakePower, transferPower;
+    blocker blocker = new blocker();
+    double intakePower, transferPower, shooterSpeed;
+    ramp ramp = new ramp();
+
+    shooter shooter = new shooter();
 
 
     @Override
     public void init() {
+
         mecanum.init(hardwareMap);
         intake.init(hardwareMap);
+        blocker.init(hardwareMap);
+        ramp.init(hardwareMap);
+        shooter.init(hardwareMap);
+
     }
 
     @Override
@@ -44,8 +56,29 @@ public class SampleTeleop extends OpMode {
         transferPower = 0;
     }
 
+    if (gamepad1.a){
+        blocker.runBlocker(-1.0);
+        }else{
+        blocker.runBlocker(1.0);
+        }
+    if (gamepad1.b){
+            ramp.runRamp(1.0);
+        }else{
+            ramp.runRamp(-.25);
+        }
+
+        if (gamepad1.x){
+            shooterSpeed = 1350;
+        }if (gamepad1.y){
+            shooterSpeed = 0;
+        }
+
+
+
 
         mecanum.driveRobotRelative(forward,strafe,rotate);
     intake.runIntake(intakePower, transferPower);
+    shooter.runShooter(shooterSpeed);
+
     }
 }
