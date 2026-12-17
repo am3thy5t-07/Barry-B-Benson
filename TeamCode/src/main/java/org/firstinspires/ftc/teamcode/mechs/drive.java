@@ -29,7 +29,7 @@ public class drive {
 
         double maxPower = 1.0;
         double maxSpeed = .75;
-        
+
         maxPower = Math.max(maxPower, Math.abs(frontLeftPower));
         maxPower = Math.max(maxPower, Math.abs(backLeftPower));
         maxPower = Math.max(maxPower, Math.abs(frontRightPower));
