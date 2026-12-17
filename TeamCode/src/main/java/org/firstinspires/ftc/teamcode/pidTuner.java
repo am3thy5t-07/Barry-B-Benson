@@ -13,8 +13,10 @@ import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 public class pidTuner extends OpMode {
     public DcMotorEx shooter1;
     public DcMotorEx intakeMotor;
-    public double highVelocity = 1500;
-    public double lowVelocity = 900;
+
+    public DcMotorEx transferMotor;
+    public double highVelocity = 1350;
+    public double lowVelocity = 1300;
 
 
     public double curTargetVelocity = highVelocity;
@@ -34,6 +36,8 @@ public class pidTuner extends OpMode {
     public void init() {
         shooter1 = hardwareMap.get(DcMotorEx.class, "shooter");
         intakeMotor = hardwareMap.get(DcMotorEx.class, "intake");
+        intakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+        transferMotor = hardwareMap.get(DcMotorEx.class, "transfer");
         shooter1.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         PIDFCoefficients pidfCoefficients = new PIDFCoefficients(p,0,0,f);
         shooter1.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
@@ -80,6 +84,7 @@ public class pidTuner extends OpMode {
         double shooterVelocity = shooter1.getVelocity();
         double error = (curTargetVelocity - shooterVelocity);
         intakeMotor.setPower(gamepad1.left_stick_y);
+        transferMotor.setPower(gamepad1.left_stick_y);
 
 
         telemetry.addData("stepSize ()", stepSizes );
