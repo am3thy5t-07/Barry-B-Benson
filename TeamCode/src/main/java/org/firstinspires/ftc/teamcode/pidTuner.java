@@ -10,14 +10,14 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.PIDCoefficients;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
-@Disabled
+@TeleOp
 public class pidTuner extends OpMode {
     public DcMotorEx shooter1;
     public DcMotorEx intakeMotor;
 
     public DcMotorEx transferMotor;
-    public double highVelocity = 1350;
-    public double lowVelocity = 1300;
+    public double highVelocity = 1375;
+    public double lowVelocity = 1400;
 
 
     public double curTargetVelocity = highVelocity;

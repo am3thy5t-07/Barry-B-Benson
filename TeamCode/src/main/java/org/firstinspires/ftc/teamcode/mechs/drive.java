@@ -11,8 +11,7 @@ public class drive {
         frontRight = hwMap.get(DcMotorEx.class, "front_right" );
         backRight = hwMap.get(DcMotorEx.class, "back_right" );
 
-        frontLeft.setDirection(DcMotorEx.Direction.REVERSE);
-        backLeft.setDirection(DcMotorEx.Direction.REVERSE);
+
 
         frontLeft.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
         backLeft.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);

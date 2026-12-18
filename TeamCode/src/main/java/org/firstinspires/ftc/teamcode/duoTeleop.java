@@ -18,7 +18,7 @@ public class duoTeleop extends OpMode {
     intake intake = new intake();
 
     blocker blocker = new blocker();
-    double intakePower, transferPower, shooterSpeed;
+    double intakePower, transferPower, shooterSpeed, driveFactor;
     ramp ramp = new ramp();
 
     shooter shooter = new shooter();
@@ -37,9 +37,15 @@ public class duoTeleop extends OpMode {
 
     @Override
     public void loop() {
-    forward = gamepad1.left_stick_y;
-    strafe = gamepad1.left_stick_x;
-    rotate = gamepad1.right_stick_x;
+    rotate = driveFactor* Math.pow(-(gamepad1.left_stick_y),3);
+    strafe = driveFactor* Math.pow((gamepad1.left_stick_x),3);
+    forward = driveFactor * Math.pow(-(gamepad1.right_stick_x),3);
+
+    if (gamepad1.left_trigger_pressed){
+            driveFactor = .25;
+    }else{
+           driveFactor=1;
+    }
 
     if(gamepad2.right_bumper){
         intakePower= -1.0;
@@ -69,7 +75,7 @@ public class duoTeleop extends OpMode {
         }
 
         if (gamepad2.x){
-            shooterSpeed = 1375;
+            shooterSpeed = 1390;
         }if (gamepad2.y){
             shooterSpeed = 0;
         }

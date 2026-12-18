@@ -19,7 +19,7 @@ public class shooter {
 
     public void runShooter(double shooterVelocity){
 
-        PIDFCoefficients pidfCoefficients = new PIDFCoefficients(100,0,0,14.5);
+        PIDFCoefficients pidfCoefficients = new PIDFCoefficients(98,0,0,14.5);
         shooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
         shooter.setVelocity(shooterVelocity);
 

@@ -37,9 +37,9 @@ public class soloTeleop extends OpMode {
 
     @Override
     public void loop() {
-    forward = gamepad1.left_stick_y;
-    strafe = gamepad1.left_stick_x;
-    rotate = gamepad1.right_stick_x;
+    rotate = Math.pow(-(gamepad1.left_stick_y),3);
+    strafe = Math.pow((gamepad1.left_stick_x),3);
+   forward= Math.pow(-(gamepad1.right_stick_x),3);
     if(gamepad1.right_bumper){
         intakePower= -1.0;
     }else if (gamepad1.right_trigger_pressed){
@@ -68,7 +68,7 @@ public class soloTeleop extends OpMode {
         }
 
         if (gamepad1.x){
-            shooterSpeed = 1350;
+            shooterSpeed = 1400;
         }if (gamepad1.y){
             shooterSpeed = 0;
         }
