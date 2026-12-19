@@ -10,7 +10,8 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.PIDCoefficients;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
-@TeleOp
+@Disabled
+
 public class pidTuner extends OpMode {
     public DcMotorEx shooter1;
     public DcMotorEx intakeMotor;
