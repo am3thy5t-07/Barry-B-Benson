@@ -27,9 +27,9 @@ public class Ram extends OpMode {
 
     @Override
     public void loop() {
-        rotate = 0;
+        rotate = -.1;
         strafe = 0;
-        forward= -.1;
+        forward= 0;
 
         mecanum.driveRobotRelative(forward,strafe,rotate);
 

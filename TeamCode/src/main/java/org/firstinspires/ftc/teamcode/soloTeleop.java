@@ -18,7 +18,7 @@ public class soloTeleop extends OpMode {
     intake intake = new intake();
 
     blocker blocker = new blocker();
-    double intakePower, transferPower, shooterSpeed;
+    double intakePower, transferPower, shooterSpeed, driveFactor;
     ramp ramp = new ramp();
 
     shooter shooter = new shooter();
@@ -37,9 +37,15 @@ public class soloTeleop extends OpMode {
 
     @Override
     public void loop() {
-    rotate = Math.pow(-(gamepad1.left_stick_y),3);
-    strafe = Math.pow((gamepad1.left_stick_x),3);
-   forward= Math.pow(-(gamepad1.right_stick_x),3);
+        rotate = driveFactor* Math.pow(-(gamepad1.left_stick_y),3);
+        strafe = driveFactor* Math.pow((gamepad1.left_stick_x),3);
+        forward = driveFactor * Math.pow(-(gamepad1.right_stick_x),3);
+
+        if (gamepad1.dpad_down){
+            driveFactor = .25;
+        }else{
+            driveFactor=.75;
+        }
     if(gamepad1.right_bumper){
         intakePower= -1.0;
     }else if (gamepad1.right_trigger_pressed){
@@ -68,7 +74,7 @@ public class soloTeleop extends OpMode {
         }
 
         if (gamepad1.x){
-            shooterSpeed = 1400;
+            shooterSpeed = 1390;
         }if (gamepad1.y){
             shooterSpeed = 0;
         }

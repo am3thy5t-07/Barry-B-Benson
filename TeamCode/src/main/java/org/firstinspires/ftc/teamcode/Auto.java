@@ -25,11 +25,11 @@ public class Auto extends LinearOpMode {
     private DcMotorEx transfer;
     private Servo blocker;
 
-    private static final double SHOOTER_VELOCITY = 1375;
+    private static final double SHOOTER_VELOCITY = 1390;
     private static final double SHOOTER_TOLERANCE = 40;
 
     private static final double INTAKE_POWER = 0.85;
-    private static final double TRANSFER_POWER = 0.75;
+    private static final double TRANSFER_POWER = 0.5;
 
     private static final long SHOOTING_TIME_MS = 5000;
 
@@ -53,7 +53,7 @@ public class Auto extends LinearOpMode {
 
         shooter.setPIDFCoefficients(
                 DcMotor.RunMode.RUN_USING_ENCODER,
-                new PIDFCoefficients(90, 0, 0, 14.5)
+                new PIDFCoefficients(98, 0, 0, 14.5)
         );
 
         shooter.setPower(0);
@@ -114,7 +114,7 @@ public class Auto extends LinearOpMode {
                         inRange = true;
                     }
 
-                    if (stableTimer.milliseconds() >= 300) {
+                    if (stableTimer.milliseconds() >= 800) {
                         shooterReady = true;
                         break;
                     }

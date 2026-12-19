@@ -44,7 +44,7 @@ public class duoTeleop extends OpMode {
     if (gamepad1.left_trigger_pressed){
             driveFactor = .25;
     }else{
-           driveFactor=1;
+           driveFactor=.75;
     }
 
     if(gamepad2.right_bumper){
@@ -78,6 +78,11 @@ public class duoTeleop extends OpMode {
             shooterSpeed = 1390;
         }if (gamepad2.y){
             shooterSpeed = 0;
+        }
+        if (gamepad2.dpad_up){
+            shooterSpeed = shooterSpeed + 5;
+        }else if (gamepad2.dpad_down){
+            shooterSpeed = shooterSpeed - 5;
         }
 
 
